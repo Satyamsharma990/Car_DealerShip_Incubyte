@@ -10,7 +10,10 @@ export const register = async (req, res) => {
       data: user
     });
   } catch (error) {
-    const status = error.message === 'User already exists' ? 409 : 500;
+    const status =
+      error.message === 'User already exists'
+        ? 409
+        : 500;
 
     res.status(status).json({
       success: false,
@@ -30,7 +33,9 @@ export const login = async (req, res) => {
     });
   } catch (error) {
     const status =
-      error.message === 'Invalid email or password' ? 401 : 500;
+      error.message === 'Invalid email or password'
+        ? 401
+        : 500;
 
     res.status(status).json({
       success: false,

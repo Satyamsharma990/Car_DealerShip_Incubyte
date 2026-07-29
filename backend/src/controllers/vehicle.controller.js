@@ -143,3 +143,39 @@ export const purchaseVehicle = async (req, res) => {
     });
   }
 };
+
+export const restockVehicle = async (req, res) => {
+  try {
+    const { quantity } = req.body;
+
+    if (!quantity || quantity <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Quantity must be greater than 0'
+      });
+    }
+
+    const vehicle = await vehicleService.restockVehicle(
+      req.params.id,
+      quantity
+    );
+
+    if (!vehicle) {
+      return res.status(404).json({
+        success: false,
+        message: 'Vehicle not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Vehicle restocked successfully',
+      data: vehicle
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+      message: err.message
+    });
+  }
+};

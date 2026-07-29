@@ -78,3 +78,17 @@ export const purchaseVehicle = async (id) => {
 
   return vehicle;
 };
+
+export const restockVehicle = async (id, quantity) => {
+  const vehicle = await Vehicle.findById(id);
+
+  if (!vehicle) {
+    return null;
+  }
+
+  vehicle.quantity += Number(quantity);
+
+  await vehicle.save();
+
+  return vehicle;
+};

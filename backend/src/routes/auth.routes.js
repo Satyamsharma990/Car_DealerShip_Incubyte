@@ -1,7 +1,7 @@
 import express from 'express';
 import {
-  login,
   register,
+  login,
   getProfile
 } from '../controllers/auth.controller.js';
 
