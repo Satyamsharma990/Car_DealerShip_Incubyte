@@ -4,31 +4,31 @@ export default function VehicleTable({ vehicles, isAdmin, onEdit, onDelete, onPu
   }
 
   return (
-    <div className="bg-white rounded-lg shadow overflow-x-auto">
+    <div className="bg-gray-800 rounded-lg shadow overflow-x-auto">
       <table className="w-full text-left">
-        <thead className="bg-gray-50 border-b">
+        <thead className="bg-gray-900 border-b border-gray-700">
           <tr>
-            <th className="px-4 py-3 text-sm font-medium text-gray-600">Make</th>
-            <th className="px-4 py-3 text-sm font-medium text-gray-600">Model</th>
-            <th className="px-4 py-3 text-sm font-medium text-gray-600">Category</th>
-            <th className="px-4 py-3 text-sm font-medium text-gray-600">Price</th>
-            <th className="px-4 py-3 text-sm font-medium text-gray-600">Quantity</th>
-            <th className="px-4 py-3 text-sm font-medium text-gray-600">Actions</th>
+            <th className="px-4 py-3 text-sm font-medium text-gray-400">Make</th>
+            <th className="px-4 py-3 text-sm font-medium text-gray-400">Model</th>
+            <th className="px-4 py-3 text-sm font-medium text-gray-400">Category</th>
+            <th className="px-4 py-3 text-sm font-medium text-gray-400">Price</th>
+            <th className="px-4 py-3 text-sm font-medium text-gray-400">Quantity</th>
+            <th className="px-4 py-3 text-sm font-medium text-gray-400">Actions</th>
           </tr>
         </thead>
         <tbody>
           {vehicles.map((v) => (
-            <tr key={v._id} className="border-b hover:bg-gray-50">
-              <td className="px-4 py-3 text-sm">{v.make}</td>
-              <td className="px-4 py-3 text-sm">{v.model}</td>
-              <td className="px-4 py-3 text-sm">{v.category}</td>
-              <td className="px-4 py-3 text-sm">${v.price.toLocaleString()}</td>
-              <td className="px-4 py-3 text-sm">
+            <tr key={v._id} className="border-b border-gray-700 hover:bg-gray-700/50">
+              <td className="px-4 py-3 text-sm text-gray-300">{v.make}</td>
+              <td className="px-4 py-3 text-sm text-gray-300">{v.model}</td>
+              <td className="px-4 py-3 text-sm text-gray-300">{v.category}</td>
+              <td className="px-4 py-3 text-sm text-gray-300">${v.price.toLocaleString()}</td>
+              <td className="px-4 py-3 text-sm text-gray-300">
                 <span className={v.quantity === 0 ? 'text-red-500 font-medium' : ''}>
                   {v.quantity}
                 </span>
               </td>
-              <td className="px-4 py-3 text-sm">
+              <td className="px-4 py-3 text-sm text-gray-300">
                 <div className="flex gap-2">
                   <button
                     onClick={() => onPurchase(v._id)}

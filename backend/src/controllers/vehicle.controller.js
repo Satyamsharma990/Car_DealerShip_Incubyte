@@ -1,4 +1,5 @@
 import * as vehicleService from '../services/vehicle.service.js';
+import * as purchaseService from '../services/purchase.service.js';
 
 export const addVehicle = async (req, res) => {
   try {
@@ -130,6 +131,8 @@ export const purchaseVehicle = async (req, res) => {
         message: 'Vehicle not found'
       });
     }
+
+    await purchaseService.createPurchase(req.user._id, vehicle);
 
     res.status(200).json({
       success: true,

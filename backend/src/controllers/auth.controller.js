@@ -1,4 +1,5 @@
 import { registerUser, loginUser } from '../services/auth.service.js';
+import * as purchaseService from '../services/purchase.service.js';
 
 export const register = async (req, res) => {
   try {
@@ -49,4 +50,34 @@ export const getProfile = async (req, res) => {
     success: true,
     data: req.user
   });
+};
+
+export const getMyPurchases = async (req, res) => {
+  try {
+    const purchases = await purchaseService.getUserPurchases(req.user._id);
+    res.status(200).json({
+      success: true,
+      data: purchases
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+export const getAllPurchasesAdmin = async (req, res) => {
+  try {
+    const purchases = await purchaseService.getAllPurchases();
+    res.status(200).json({
+      success: true,
+      data: purchases
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
 };

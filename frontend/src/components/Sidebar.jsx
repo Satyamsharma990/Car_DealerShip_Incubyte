@@ -8,7 +8,7 @@ const links = [
 
 export default function Sidebar() {
   return (
-    <aside className="bg-gray-900 text-white w-60 min-h-screen p-4">
+    <aside className="bg-gray-950 border-r border-gray-800 text-white w-60 min-h-screen p-4">
       <h1 className="text-xl font-bold mb-8 px-2">🚗 AutoDealer</h1>
       <nav className="flex flex-col gap-1">
         {links.map((link) => (

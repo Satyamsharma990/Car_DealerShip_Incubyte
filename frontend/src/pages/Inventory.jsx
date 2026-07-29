@@ -92,7 +92,7 @@ export default function Inventory() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Inventory</h1>
+        <h1 className="text-2xl font-bold text-white">Inventory</h1>
         {user?.role === 'admin' && (
           <button
             onClick={handleAdd}
@@ -109,12 +109,12 @@ export default function Inventory() {
           placeholder="Search by make or model..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full max-w-md border border-gray-300 rounded-lg px-3 py-2"
+          className="w-full max-w-md bg-gray-700 border border-gray-600 text-white placeholder-gray-500 rounded-lg px-3 py-2 focus:outline-none focus:border-red-500"
         />
       </div>
 
-      {loading && <p className="text-gray-500">Loading...</p>}
-      {error && <p className="text-red-500">{error}</p>}
+      {loading && <p className="text-gray-400">Loading...</p>}
+      {error && <p className="text-red-400">{error}</p>}
       {!loading && !error && (
         <VehicleTable
           vehicles={filtered}
