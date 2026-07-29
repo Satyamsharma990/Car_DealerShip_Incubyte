@@ -8,7 +8,7 @@ const generateToken = (userId) => {
   });
 };
 
-export const registerUser = async ({ name, email, password }) => {
+export const registerUser = async ({ name, email, password, role }) => {
   const existingUser = await User.findOne({ email });
 
   if (existingUser) {
@@ -20,7 +20,8 @@ export const registerUser = async ({ name, email, password }) => {
   const user = await User.create({
     name,
     email,
-    password: hashedPassword
+    password: hashedPassword,
+    role: role || 'user'
   });
 
   return {
