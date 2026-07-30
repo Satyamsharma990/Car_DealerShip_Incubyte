@@ -1,0 +1,202 @@
+# AutoDealer — Car Dealership Inventory System
+
+A full-stack car dealership inventory management app built for the Incubyte TDD Kata. Users can browse and buy vehicles, and admins can manage inventory — add, edit, restock, and delete vehicles. Built with TDD and backed by a solid API test suite.
+
+> **Live Demo**: _[Add deployed link here if deployed]_
+
+---
+
+## Features
+
+**Auth**
+- JWT-based login and registration
+- Role-based access (Admin / User)
+- Protected routes via middleware
+
+**Vehicle Management (Admin)**
+- Add, edit, delete vehicles
+- Restock via a dedicated modal
+
+**Customer Experience**
+- Browse vehicles in grid or table view
+- Search by make or model
+- Purchase flow with a receipt-style confirmation
+- Purchase history on the profile page
+- Stock status indicators (In Stock / Low Stock / Out of Stock)
+
+**UI**
+- Glassmorphism cards with backdrop blur
+- Animated dashboard stats
+- Toast notifications instead of browser alerts
+- Fully responsive
+- Dark theme
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS, React Router v7, Axios |
+| Backend | Node.js, Express 5, ES Modules |
+| Database | MongoDB Atlas, Mongoose |
+| Auth | JWT, bcrypt |
+| Testing | Jest 30, Supertest, MongoDB Memory Server |
+| Tooling | ESLint, Nodemon, dotenv, cross-env |
+
+---
+
+## Project Structure
+
+```
+Car-DealerShip-Incubyte/
+├── backend/
+│   ├── src/
+│   │   ├── config/db.js
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── validators/
+│   │   ├── tests/
+│   │   ├── app.js
+│   │   └── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/axios.js
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Node.js v18+
+- npm v9+
+- MongoDB Atlas account (or local MongoDB)
+- Git
+
+### 1. Backend Setup
+
+```bash
+git clone https://github.com/Satyamsharma990/Car_DealerShip_Incubyte.git
+cd Car_DealerShip_Incubyte/backend
+npm install
+```
+
+Create a `.env` file in `backend/`:
+
+```env
+PORT=5000
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>
+JWT_SECRET=your_jwt_secret_key_here
+```
+
+```bash
+npm run dev
+# API runs at http://localhost:5000
+```
+
+### 2. Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+# App runs at http://localhost:5173
+```
+
+### Creating an Admin User
+
+1. Register a user through the app.
+2. In MongoDB, find that user in the `users` collection.
+3. Change `role` from `"user"` to `"admin"`.
+4. Log out and back in to get a token with admin privileges.
+
+---
+
+## API Reference
+
+All protected routes need an `Authorization: Bearer <token>` header.
+
+### Auth
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/api/auth/register` | Public | Register a new user |
+| POST | `/api/auth/login` | Public | Login, get JWT |
+| GET | `/api/auth/profile` | Auth | Current user's profile |
+| GET | `/api/auth/purchases` | Auth | Current user's purchases |
+| GET | `/api/auth/purchases/all` | Admin | All purchases |
+
+### Vehicles
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| GET | `/api/vehicles` | Auth | List all vehicles |
+| GET | `/api/vehicles/search` | Auth | Search by make/model/category/price |
+| GET | `/api/vehicles/:id` | Auth | Get a vehicle by ID |
+| POST | `/api/vehicles` | Admin | Add a vehicle |
+| PUT | `/api/vehicles/:id` | Admin | Update a vehicle |
+| DELETE | `/api/vehicles/:id` | Admin | Delete a vehicle |
+| POST | `/api/vehicles/:id/purchase` | Auth | Purchase a vehicle |
+| POST | `/api/vehicles/:id/restock` | Admin | Restock a vehicle |
+
+**Example — Register:**
+```bash
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name": "John Doe", "email": "john@example.com", "password": "password123"}'
+```
+
+**Example — Add Vehicle (Admin):**
+```bash
+curl -X POST http://localhost:5000/api/vehicles \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"make": "Toyota", "model": "Fortuner", "category": "SUV", "price": 4500000, "quantity": 5}'
+```
+
+---
+
+## Tests
+
+```bash
+cd backend
+npm test
+```
+
+```
+Test Suites: 3 passed, 3 total
+Tests:       16 passed, 16 total
+Time:        19.91s
+```
+
+| Suite | Tests | Covers |
+|---|---|---|
+| `auth.test.js` | 5 | Register, login, duplicate email, invalid credentials |
+| `vehicle.test.js` | 7 | CRUD, search, purchase, restock, delete |
+| `purchase.test.js` | 4 | Purchase recording, history, admin view |
+
+Built following Red-Green-Refactor: write a failing test, make it pass, then clean up — reflected in the commit history.
+
+---
+
+## License
+
+Built as part of the Incubyte TDD Kata assessment.
+
+---
+
+<p align="center">Built by Satyam Sharma</p>
