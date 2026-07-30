@@ -3,8 +3,69 @@
 A full-stack car dealership inventory management app built for the Incubyte TDD Kata. Users can browse and buy vehicles, and admins can manage inventory — add, edit, restock, and delete vehicles. Built with TDD and backed by a solid API test suite.
 
 > **Live Demo**: "https://gaddisetgo.netlify.app/login"
+To login as ADMIN : admin@test.com and 123456(Password);
 
 ---
+# 📸 Screenshots
+
+## Login
+
+![Login](ScreenShot/Screenshot%20(246).png)
+
+---
+
+## Register
+
+![Register](ScreenShot/Screenshot%20(247).png)
+
+---
+
+## Dashboard
+
+![Dashboard](ScreenShot/Screenshot%20(248).png)
+
+---
+
+## Inventory
+
+![Inventory](ScreenShot/Screenshot%20(249).png)
+
+---
+
+## Profile
+
+![Profile](ScreenShot/Screenshot%20(250).png)
+
+---
+
+## Purchase History
+
+![Purchase History](ScreenShot/Screenshot%20(251).png)
+
+---
+
+## Vehicle Details
+
+![Vehicle Details](ScreenShot/Screenshot%20(252).png)
+
+---
+
+## Add Vehicle
+
+![Add Vehicle](ScreenShot/Screenshot%20(253).png)
+
+---
+
+## Admin Dashboard
+
+![Admin Dashboard](ScreenShot/Screenshot%20(254).png)
+
+---
+
+## Mobile View
+
+![Mobile View](ScreenShot/Screenshot%20(255).png)
+
 
 ## Features
 
