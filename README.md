@@ -193,6 +193,20 @@ Built following Red-Green-Refactor: write a failing test, make it pass, then cle
 
 ---
 
+## AI Usage
+Throughout the project, I used ChatGPT and Claude as development assistants for understanding concepts, debugging issues, and improving the implementation. In the final stage, I used Google Gemini (Antigravity) to troubleshoot the remaining Jest and Supertest test failures after multiple unsuccessful attempts to resolve them independently.
+
+- **Jest + Supertest basics** — I hadn't written API tests before, so I used AI to understand how Supertest mocks HTTP requests and how to structure `describe`/`it` blocks properly.
+- **MongoDB Memory Server** — Learned how to spin up an in-memory Mongo instance for tests instead of hitting my real Atlas cluster, so tests stay isolated and fast.
+- **Boilerplate setup** — Used it to speed up repetitive stuff like Express route/controller skeletons and Mongoose schema definitions, then edited them to fit my actual data model.
+- **Debugging** — When JWT middleware or async/await errors weren't behaving, I'd paste the error and talk through possible causes rather than just get a fixed snippet.
+- **Understanding patterns** — Asked it to explain the service-layer pattern (separating routes/controllers/services) since it was new to me, and applied that structure across the backend.
+- **README/docs formatting** — Used it to help organize this README into clean sections.
+
+Everything generated was something I read, understood, and adjusted myself — the goal was to actually learn the concepts (testing, auth, MVC structure) along the way, not just ship working code I couldn't explain.
+
+---
+
 ## License
 
 Built as part of the Incubyte TDD Kata assessment.
